@@ -1273,9 +1273,8 @@ read_labelOrSubject(SerdReader* const reader, Ref* const dest)
   default:
     if (!read_iri(reader, dest, &ate_dot)) {
       return SERD_SUCCESS;
-    } else {
-      return r_err(reader, SERD_ERR_BAD_SYNTAX, "expected label or subject\n");
     }
+    return r_err(reader, SERD_ERR_BAD_SYNTAX, "expected label or subject\n");
   }
 }
 

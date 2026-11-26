@@ -3,7 +3,6 @@
 
 Checks: >
   -*-magic-numbers,
-  -*-else-after-return,
   -*-signed-bitwise,
   -bugprone-easily-swappable-parameters,
   -bugprone-inc-dec-in-conditions,
