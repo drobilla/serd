@@ -885,7 +885,7 @@ read_BLANK_NODE_LABEL(SerdReader* const reader,
 
   if (fancy_syntax(reader)) {
     if (is_digit(n->buf[reader->bprefix_len + 1])) {
-      if ((n->buf[reader->bprefix_len]) == 'b') {
+      if (n->buf[reader->bprefix_len] == 'b') {
         ((char*)n->buf)[reader->bprefix_len] = 'B'; // Prevent clash
         reader->seen_genid                   = true;
       } else if (reader->seen_genid && n->buf[reader->bprefix_len] == 'B') {

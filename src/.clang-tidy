@@ -16,7 +16,6 @@ Checks: >
   -llvm-header-guard,
   -misc-no-recursion,
   -readability-avoid-nested-conditional-operator,
-  -readability-redundant-parentheses,
 CheckOptions:
   - key:   readability-function-cognitive-complexity.IgnoreMacros
     value: 'true'

@@ -42,7 +42,7 @@ encode_chunk(uint8_t out[4], const uint8_t in[3], const size_t n_in)
   out[0] = b64_map[in[0] >> 2];
   out[1] = b64_map[((in[0] & 0x03) << 4) | ((in[1] & 0xF0) >> 4)];
 
-  out[2] = (n_in > 1) ? (b64_map[((in[1] & 0x0F) << 2) | ((in[2] & 0xC0) >> 6)])
+  out[2] = (n_in > 1) ? b64_map[((in[1] & 0x0F) << 2) | ((in[2] & 0xC0) >> 6)]
                       : (uint8_t)'=';
 
   out[3] = ((n_in > 2) ? b64_map[in[2] & 0x3F] : (uint8_t)'=');
