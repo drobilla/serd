@@ -446,20 +446,19 @@ serd_reader_read_source(SerdReader* const         reader,
   assert(source);
   assert(error);
 
-  SerdStatus st = serd_reader_start_source_stream(
+  SerdStatus st0 = serd_reader_start_source_stream(
     reader, source, error, stream, name, page_size);
 
-  if (st || (st = serd_reader_prepare(reader))) {
-    serd_reader_end_stream(reader);
-    return st;
+  if (!st0) {
+    st0 = serd_reader_prepare(reader);
   }
 
-  if ((st = read_doc(reader))) {
-    serd_reader_end_stream(reader);
-    return st;
+  if (!st0) {
+    st0 = read_doc(reader);
   }
 
-  return serd_reader_end_stream(reader);
+  const SerdStatus st1 = serd_reader_end_stream(reader);
+  return st0 ? st0 : st1;
 }
 
 SerdStatus
