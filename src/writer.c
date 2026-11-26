@@ -305,7 +305,8 @@ write_text_character(SerdWriter* const writer, const uint8_t* const utf8)
     const VariableResult result = {
       w_err(writer, SERD_ERR_BAD_TEXT, "unicode surrogate: %X\n", c),
       read_count,
-      0U};
+      0U,
+    };
     return result;
   }
 

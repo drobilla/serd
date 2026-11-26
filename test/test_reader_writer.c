@@ -194,13 +194,15 @@ test_writer(const char* const path)
   const SerdNode l = serd_node_from_string(SERD_LITERAL, USTR("en"));
 
   // Attempt to write invalid statements (should write nothing)
-  const SerdNode* junk[][5] = {{&s, &p, &SERD_NODE_NULL, NULL, NULL},
-                               {&s, &SERD_NODE_NULL, &o, NULL, NULL},
-                               {&SERD_NODE_NULL, &p, &o, NULL, NULL},
-                               {&s, &o, &o, NULL, NULL},
-                               {&s, &o, &o, &t, &l},
-                               {&o, &p, &o, NULL, NULL},
-                               {&s, &p, &SERD_NODE_NULL, NULL, NULL}};
+  const SerdNode* junk[][5] = {
+    {&s, &p, &SERD_NODE_NULL, NULL, NULL},
+    {&s, &SERD_NODE_NULL, &o, NULL, NULL},
+    {&SERD_NODE_NULL, &p, &o, NULL, NULL},
+    {&s, &o, &o, NULL, NULL},
+    {&s, &o, &o, &t, &l},
+    {&o, &p, &o, NULL, NULL},
+    {&s, &p, &SERD_NODE_NULL, NULL, NULL},
+  };
   for (size_t i = 0; i < sizeof(junk) / (sizeof(SerdNode*) * 5); ++i) {
     assert(serd_writer_write_statement(writer,
                                        0,
@@ -213,16 +215,18 @@ test_writer(const char* const path)
   }
 
   // Write some valid statements
-  const SerdNode* good[][5] = {{&s, &p, &o, NULL, NULL},
-                               {&s, &p, &lit, NULL, NULL},
-                               {&s, &p, &o, &SERD_NODE_NULL, &SERD_NODE_NULL},
-                               {&s, &p, &o, &t, NULL},
-                               {&s, &p, &o, NULL, &l},
-                               {&s, &p, &o, &t, &SERD_NODE_NULL},
-                               {&s, &p, &o, &SERD_NODE_NULL, &l},
-                               {&s, &p, &o, NULL, &SERD_NODE_NULL},
-                               {&s, &p, &o, &SERD_NODE_NULL, NULL},
-                               {&s, &p, &o, &SERD_NODE_NULL, NULL}};
+  const SerdNode* good[][5] = {
+    {&s, &p, &o, NULL, NULL},
+    {&s, &p, &lit, NULL, NULL},
+    {&s, &p, &o, &SERD_NODE_NULL, &SERD_NODE_NULL},
+    {&s, &p, &o, &t, NULL},
+    {&s, &p, &o, NULL, &l},
+    {&s, &p, &o, &t, &SERD_NODE_NULL},
+    {&s, &p, &o, &SERD_NODE_NULL, &l},
+    {&s, &p, &o, NULL, &SERD_NODE_NULL},
+    {&s, &p, &o, &SERD_NODE_NULL, NULL},
+    {&s, &p, &o, &SERD_NODE_NULL, NULL},
+  };
   for (size_t i = 0; i < sizeof(good) / (sizeof(SerdNode*) * 5); ++i) {
     assert(!serd_writer_write_statement(writer,
                                         0,

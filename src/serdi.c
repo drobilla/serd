@@ -34,11 +34,13 @@ typedef struct {
   const char* extension;
 } Syntax;
 
-static const Syntax syntaxes[] = {{SERD_TURTLE, "turtle", ".ttl"},
-                                  {SERD_NTRIPLES, "ntriples", ".nt"},
-                                  {SERD_NQUADS, "nquads", ".nq"},
-                                  {SERD_TRIG, "trig", ".trig"},
-                                  {(SerdSyntax)0, NULL, NULL}};
+static const Syntax syntaxes[] = {
+  {SERD_TURTLE, "turtle", ".ttl"},
+  {SERD_NTRIPLES, "ntriples", ".nt"},
+  {SERD_NQUADS, "nquads", ".nq"},
+  {SERD_TRIG, "trig", ".trig"},
+  {(SerdSyntax)0, NULL, NULL},
+};
 
 static SerdSyntax
 get_syntax(const char* const name)

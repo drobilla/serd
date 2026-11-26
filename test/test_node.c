@@ -42,16 +42,26 @@ static void
 test_string_to_double(void)
 {
   const double expt_test_nums[] = {
-    2.0E18, -5e19, +8e20, 2e+22, -5e-5, 8e0, 9e-0, 2e+0};
+    2.0E18,
+    -5e19,
+    +8e20,
+    2e+22,
+    -5e-5,
+    8e0,
+    9e-0,
+    2e+0,
+  };
 
-  const char* expt_test_strs[] = {"02e18",
-                                  "-5e019",
-                                  " +8e20",
-                                  "\f2E+22",
-                                  "\n-5E-5",
-                                  "\r8E0",
-                                  "\t9e-0",
-                                  "\v2e+0"};
+  const char* expt_test_strs[] = {
+    "02e18",
+    "-5e019",
+    " +8e20",
+    "\f2E+22",
+    "\n-5E-5",
+    "\r8E0",
+    "\t9e-0",
+    "\v2e+0",
+  };
 
   for (size_t i = 0; i < sizeof(expt_test_nums) / sizeof(double); ++i) {
     const double num   = serd_strtod(expt_test_strs[i], NULL);
@@ -65,27 +75,31 @@ test_string_to_double(void)
 static void
 test_double_to_node(void)
 {
-  const double dbl_test_nums[] = {0.0,
-                                  9.0,
-                                  10.0,
-                                  .01,
-                                  2.05,
-                                  -16.00001,
-                                  5.000000005,
-                                  0.0000000001,
-                                  (double)NAN,
-                                  (double)INFINITY};
+  const double dbl_test_nums[] = {
+    0.0,
+    9.0,
+    10.0,
+    .01,
+    2.05,
+    -16.00001,
+    5.000000005,
+    0.0000000001,
+    (double)NAN,
+    (double)INFINITY,
+  };
 
-  const char* dbl_test_strs[] = {"0.0",
-                                 "9.0",
-                                 "10.0",
-                                 "0.01",
-                                 "2.05",
-                                 "-16.00001",
-                                 "5.00000001",
-                                 "0.0",
-                                 NULL,
-                                 NULL};
+  const char* dbl_test_strs[] = {
+    "0.0",
+    "9.0",
+    "10.0",
+    "0.01",
+    "2.05",
+    "-16.00001",
+    "5.00000001",
+    "0.0",
+    NULL,
+    NULL,
+  };
 
   for (size_t i = 0; i < sizeof(dbl_test_nums) / sizeof(double); ++i) {
     SerdNode   node = serd_node_new_decimal(dbl_test_nums[i], 8);
@@ -107,7 +121,14 @@ test_integer_to_node(void)
   const long int_test_nums[N_TEST_NUMS] = {0, -0, -23, 23, -12340, 1000, -1000};
 
   const char* int_test_strs[N_TEST_NUMS] = {
-    "0", "0", "-23", "23", "-12340", "1000", "-1000"};
+    "0",
+    "0",
+    "-23",
+    "23",
+    "-12340",
+    "1000",
+    "-1000",
+  };
 
   for (size_t i = 0; i < N_TEST_NUMS; ++i) {
     SerdNode node = serd_node_new_integer(int_test_nums[i]);

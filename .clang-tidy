@@ -13,7 +13,6 @@ Checks: >
   -readability-identifier-length,
   -readability-implicit-bool-conversion,
   -readability-redundant-nested-if,
-  -readability-trailing-comma,
 FormatStyle: file
 HeaderFilterRegex: '.*/serd/.*\.h'
 WarningsAsErrors: '*'
