@@ -8,8 +8,8 @@
 #include <serd/serd.h>
 
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
 #define NS_EG "http://example.org/"
 #define USTR(s) ((const uint8_t*)(s))
