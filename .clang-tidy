@@ -5,11 +5,15 @@ Checks: >
   *,
   -altera-*,
   -bugprone-assignment-in-if-condition,
+  -bugprone-assignment-in-selection-statement,
+  -cert-exp45-c,
   -clang-diagnostic-unused-macros,
   -llvmlibc-*,
   -misc-include-cleaner,
   -readability-identifier-length,
   -readability-implicit-bool-conversion,
+  -readability-redundant-nested-if,
+  -readability-trailing-comma,
 FormatStyle: file
 HeaderFilterRegex: '.*/serd/.*\.h'
 WarningsAsErrors: '*'

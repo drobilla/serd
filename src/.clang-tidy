@@ -3,6 +3,8 @@
 
 Checks: >
   -*-magic-numbers,
+  -*-else-after-return,
+  -*-signed-bitwise,
   -bugprone-easily-swappable-parameters,
   -bugprone-inc-dec-in-conditions,
   -bugprone-multi-level-implicit-pointer-conversion,
@@ -12,10 +14,10 @@ Checks: >
   -concurrency-mt-unsafe,
   -google-readability-todo,
   -hicpp-multiway-paths-covered,
-  -hicpp-signed-bitwise,
   -llvm-header-guard,
   -misc-no-recursion,
   -readability-avoid-nested-conditional-operator,
+  -readability-redundant-parentheses,
 CheckOptions:
   - key:   readability-function-cognitive-complexity.IgnoreMacros
     value: 'true'

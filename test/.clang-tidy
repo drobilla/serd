@@ -3,6 +3,7 @@
 
 Checks: >
   -*-magic-numbers,
+  -*-signed-bitwise,
   -android-cloexec-fopen,
   -bugprone-assert-side-effect,
   -bugprone-easily-swappable-parameters,
@@ -10,7 +11,6 @@ Checks: >
   -clang-analyzer-optin.core.EnumCastOutOfRange,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
   -concurrency-mt-unsafe,
-  -hicpp-signed-bitwise,
   -llvm-header-guard,
   -readability-redundant-casting,
 CheckOptions:
