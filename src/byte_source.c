@@ -94,6 +94,7 @@ serd_byte_source_open_string(SerdByteSource* const source,
   source->page_size = 1;
   source->cur       = cur;
   source->read_buf  = utf8;
+  source->eof       = !utf8[0];
   return SERD_SUCCESS;
 }
 

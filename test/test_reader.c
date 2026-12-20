@@ -119,6 +119,11 @@ test_read_string(void)
   assert(rt.n_statement == 1);
   assert(rt.n_end == 0);
 
+  // Test reading an empty string (no characters before the terminator)
+  const SerdStatus empty_st = serd_reader_read_string(reader, USTR(""));
+  assert(!empty_st);
+  assert(rt.n_statement == 1);
+
   serd_reader_free(reader);
 }
 
