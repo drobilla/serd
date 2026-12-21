@@ -122,6 +122,32 @@ test_read_string(void)
   serd_reader_free(reader);
 }
 
+static void
+test_read_bad_nquads_statement(void)
+{
+  ReaderTest        rt     = {0, 0, 0, 0};
+  SerdReader* const reader = serd_reader_new(
+    SERD_NQUADS, &rt, NULL, base_sink, prefix_sink, statement_sink, end_sink);
+
+  assert(reader);
+
+  // A statement with no valid subject must be a syntax error, not a hang
+  const SerdStatus st = serd_reader_read_string(reader, USTR(".\n"));
+
+  assert(st == SERD_ERR_BAD_SYNTAX);
+  assert(rt.n_statement == 0);
+
+  // In lax mode, an invalid statement is skipped and reading continues
+  serd_reader_set_strict(reader, false);
+  const SerdStatus lax_st = serd_reader_read_string(
+    reader, USTR(".\n<http://example.org/s> <http://example.org/p> "
+                 "<http://example.org/o> .\n"));
+
+  assert(!lax_st);
+  assert(rt.n_statement == 1);
+
+  serd_reader_free(reader);
+}
 /// Reads a null byte after a statement, then succeeds again (like a socket)
 static size_t
 eof_test_read(void* const  buf,
@@ -437,6 +463,7 @@ main(void)
 
   test_null_callbacks();
   test_read_string();
+  test_read_bad_nquads_statement();
   test_read_eof_file(path);
   test_read_eof_by_byte();
   assert(!remove(path));
