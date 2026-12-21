@@ -107,7 +107,7 @@ serd_node_equals(const SerdNode* const a, const SerdNode* const b)
          (a->type == b->type && a->n_bytes == b->n_bytes &&
           a->n_chars == b->n_chars &&
           ((a->buf == b->buf) ||
-           !memcmp((const char*)a->buf, (const char*)b->buf, a->n_bytes + 1)));
+           !memcmp((const char*)a->buf, (const char*)b->buf, a->n_bytes)));
 }
 
 SerdNode

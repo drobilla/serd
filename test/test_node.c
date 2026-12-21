@@ -239,6 +239,17 @@ test_node_equals(void)
 
   SerdNode null_copy = serd_node_copy(&SERD_NODE_NULL);
   assert(serd_node_equals(&SERD_NODE_NULL, &null_copy));
+
+  // Equal content is equal regardless of bytes after n_bytes
+  SerdNode slice = serd_node_from_substring(SERD_LITERAL, USTR("abcX"), 3);
+  SerdNode str   = serd_node_from_string(SERD_LITERAL, USTR("abc"));
+  assert(serd_node_equals(&slice, &str));
+
+  const uint8_t ab0[] = {'a', 'b', 0};
+  const uint8_t ab1[] = {'a', 'b', 'X'};
+  SerdNode      n0    = serd_node_from_substring(SERD_LITERAL, ab0, 2);
+  SerdNode      n1    = serd_node_from_substring(SERD_LITERAL, ab1, 2);
+  assert(serd_node_equals(&n0, &n1));
 }
 
 static void
