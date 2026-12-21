@@ -1594,6 +1594,10 @@ read_nquads_statement(SerdReader* const reader)
   if (peek_byte(reader) == EOF) {
     return SERD_FAILURE;
   }
+  if (peek_byte(reader) == '\0') {
+    skip_byte(reader, '\0');
+    return SERD_FAILURE;
+  }
 
   if (peek_byte(reader) == '@') {
     return r_err(
@@ -1607,6 +1611,9 @@ read_nquads_statement(SerdReader* const reader)
       read_ws_star(reader);
       st = read_object(reader, &ctx, false, &ate_dot);
     }
+  } else if (st == SERD_FAILURE) {
+    // Not at end of input, so the statement simply has no valid subject
+    st = r_err(reader, SERD_ERR_BAD_SYNTAX, "expected subject\n");
   }
 
   if (!st && !ate_dot) { // graphLabel?
