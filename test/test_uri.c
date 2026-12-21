@@ -191,6 +191,12 @@ test_uri_from_string(void)
   serd_node_free(&nil);
   serd_node_free(&nil2);
 
+  // A URI with an empty authority and query must be serialised completely
+  SerdNode empty_query = serd_node_new_uri_from_string(USTR("//?"), NULL, NULL);
+  assert(empty_query.type == SERD_URI);
+  assert(expect_string((const char*)empty_query.buf, "//?"));
+  serd_node_free(&empty_query);
+
   serd_node_free(&base);
 }
 

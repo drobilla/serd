@@ -34,8 +34,13 @@ serd_uri_string_length(const SerdURI* const uri)
   ADD_LEN(uri->path, 1)      // + possible leading '/'
   ADD_LEN(uri->scheme, 1)    // + trailing ':'
   ADD_LEN(uri->authority, 2) // + leading '//'
-  ADD_LEN(uri->query, 1)     // + leading '?'
-  ADD_LEN(uri->fragment, 1)  // + leading '#'
+
+  if (uri->query.buf) {
+    len += uri->query.len + 1; // + leading '?'
+  }
+  if (uri->fragment.buf) {
+    len += uri->fragment.len; // includes leading '#'
+  }
 
   return len + 2; // + 2 for authority '//'
 }
